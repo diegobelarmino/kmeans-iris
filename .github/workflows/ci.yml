@@ -1,4 +1,4 @@
-name: CI
+﻿name: CI
 
 on:
   push:
@@ -22,9 +22,9 @@ jobs:
       matrix:
         python: ["3.12", "3.13"]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
           cache: pip
@@ -37,7 +37,7 @@ jobs:
       - name: Lint
         run: ruff check .
 
-      - name: Formatação
+      - name: FormataÃ§Ã£o
         run: ruff format --check .
 
       - name: Testes
@@ -48,9 +48,9 @@ jobs:
     runs-on: ubuntu-latest
     needs: testes
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -60,20 +60,20 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e ".[notebook]"
 
-      - name: Executar do início ao fim
+      - name: Executar do inÃ­cio ao fim
         run: |
           jupyter nbconvert --to notebook --execute notebooks/desafio.ipynb \
             --output /tmp/desafio-executado.ipynb \
             --ExecutePreprocessor.timeout=600
 
   relatorio:
-    name: Gerar relatório e figuras
+    name: Gerar relatÃ³rio e figuras
     runs-on: ubuntu-latest
     needs: testes
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -91,9 +91,10 @@ jobs:
           test -f reports/relatorio.md
           test "$(ls reports/figuras/*.png | wc -l)" -eq 14
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: relatorio
           path: |
             reports/relatorio.md
             reports/figuras/
+
