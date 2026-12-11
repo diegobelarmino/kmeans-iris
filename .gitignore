@@ -1,0 +1,30 @@
+# Byte-compiled
+__pycache__/
+*.py[cod]
+
+# Ambiente virtual
+.venv/
+venv/
+
+# Build
+build/
+dist/
+*.egg-info/
+
+# Testes e ferramentas
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Editores e sistema
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Modelos treinados
+models/

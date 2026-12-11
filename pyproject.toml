@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kmeans-iris"
+version = "0.1.0"
+description = "Clusterização do dataset Iris com K-Means, Optuna, avaliação por ARI/NMI e análise de estabilidade"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Diego Belarmino" }]
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "matplotlib>=3.9",
+  "scikit-learn>=1.5",
+  "scipy>=1.13",
+  "optuna>=3.6",
+  "joblib>=1.4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+notebook = ["nbconvert>=7.16", "ipykernel>=6.29"]
+
+[project.scripts]
+kmeans-iris = "kmeans_iris.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/diegobelarmino/kmeans-iris"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+kmeans_iris = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
