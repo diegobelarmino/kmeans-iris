@@ -12,7 +12,7 @@ def test_gerar_com_figuras(analise, tmp_path):
 
     assert caminho == destino
     assert destino.exists()
-    assert len(list(figuras.glob("*.png"))) == 14
+    assert len(list(figuras.glob("*.png"))) == 15
 
     texto = destino.read_text(encoding="utf-8")
     for secao in (

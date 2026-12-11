@@ -17,6 +17,7 @@ from sklearn.metrics import adjusted_rand_score, silhouette_score
 
 from . import avaliacao, clustering
 from .clustering import Configuracao
+from .dados import ATRIBUTOS
 
 CONJUNTOS: dict[str, tuple[int, ...]] = {
     "4 atributos": (0, 1, 2, 3),
@@ -110,6 +111,23 @@ def comparar_conjuntos(
             }
         )
     return pd.DataFrame(linhas).set_index("conjunto")
+
+
+def correlacao_com_rotulos(
+    matriz: np.ndarray,
+    rotulos: np.ndarray,
+) -> pd.Series:
+    """Correlação de Pearson de cada atributo com o código da espécie.
+
+    É diagnóstico, não critério de seleção: escolher atributos por essa
+    correlação usaria `y` e seria vazamento. Serve para confirmar, depois da
+    avaliação, o que a EDA já mostrava sem os rótulos.
+    """
+    atributos = pd.DataFrame(matriz, columns=ATRIBUTOS)
+    serie = atributos.corrwith(pd.Series(rotulos, name="especie"))
+    serie.index.name = "atributo"
+    serie.name = "correlacao_com_especie"
+    return serie
 
 
 def efeito_escala(

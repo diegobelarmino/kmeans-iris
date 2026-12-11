@@ -25,10 +25,10 @@ projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 - Reprodução da resolução oficial (ARI como objetivo, grade 3–10, escala bruta) e
   comparação de conjuntos de atributos (4 atributos, pétalas, sépalas).
 - Demonstração de vazamento ao otimizar ARI com `y`, sem usar o resultado no modelo.
-- Relatório em Markdown e 14 figuras geradas por código.
+- Relatório em Markdown e 15 figuras geradas por código.
 - CLI `kmeans-iris resumo | relatorio | tunar | treinar | prever | exportar`.
-- Notebook executável de 40 células, validado pela CI.
-- 133 testes, `ruff` e CI em Python 3.12–3.13.
+- Notebook executável de 41 células, validado pela CI.
+- 134 testes, `ruff` e CI em Python 3.12–3.13.
 
 [Não lançado]: https://github.com/diegobelarmino/kmeans-iris/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/diegobelarmino/kmeans-iris/releases/tag/v0.1.0

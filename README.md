@@ -67,7 +67,8 @@ comparação se confirma com o mesmo modelo (k=3):
 
 A ressalva de método: escolher o conjunto de atributos olhando o ARI também é
 vazamento. A decisão de usar pétalas vem da EDA — correlação de 0,96 entre comprimento
-e largura da pétala —, e só depois o ARI mede o resultado.
+e largura da pétala —, e só depois o ARI mede o resultado. A correlação com a espécie
+(0,949 e 0,957) é calculada apenas como diagnóstico, nunca como critério de seleção.
 
 ## Comparação com a resolução oficial
 
@@ -86,7 +87,7 @@ Os números publicados no notebook são reproduzidos exatamente:
 | ARI só com pétalas | 0,8857 | 0,8857 |
 | Acurácia só com pétalas | 0,9600 | 0,9600 |
 | Estabilidade | não testada | 100 subamostras, ARI 0,9797 |
-| Testes automatizados | nenhum | 133 testes, `ruff` e notebook na CI |
+| Testes automatizados | nenhum | 134 testes, `ruff` e notebook na CI |
 | Execução | notebook manual | pacote + CLI + relatório + notebook na CI |
 
 Dois problemas de método, nenhum de estilo:
@@ -136,7 +137,7 @@ source .venv/bin/activate
 pip install -e ".[dev]"
 
 kmeans-iris resumo       # números principais no terminal
-kmeans-iris relatorio    # reports/relatorio.md + 14 figuras
+kmeans-iris relatorio    # reports/relatorio.md + 15 figuras
 kmeans-iris tunar        # Optuna com k livre
 kmeans-iris treinar      # salva o modelo em models/
 kmeans-iris prever --comprimento-sepala 6.7 --largura-sepala 3.0 \
@@ -147,7 +148,7 @@ Sem o console script: `python -m kmeans_iris relatorio`.
 
 ## Notebook
 
-`notebooks/desafio.ipynb` — 40 células, execução passo a passo com as saídas salvas.
+`notebooks/desafio.ipynb` — 41 células, execução passo a passo com as saídas salvas.
 A CI executa o notebook inteiro a cada push: se uma célula quebrar, o build fica
 vermelho.
 
@@ -165,10 +166,10 @@ src/kmeans_iris/
   experimentos.py   pétalas × sépalas e reprodução da resolução oficial
   analise.py        execução completa reaproveitada por CLI, relatório e notebook
   persistencia.py   salvar e carregar modelo (joblib)
-  graficos.py       14 figuras
+  graficos.py       15 figuras
   relatorio.py      reports/relatorio.md
   cli.py            resumo | relatorio | tunar | treinar | prever | exportar
-tests/              133 testes
+tests/              134 testes
 reports/            relatorio.md + figuras
 notebooks/          desafio.ipynb executado
 ```

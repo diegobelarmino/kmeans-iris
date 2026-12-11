@@ -221,8 +221,14 @@ para escolher o melhor emparelhamento.
 
 ![Matriz de confusão cluster × espécie](figuras/matriz_confusao.png)
 
+![Distribuição por espécie](figuras/boxplots_por_especie.png)
+
 ![Centroides em unidades originais](figuras/centroides.png)
 
+
+Os boxplots por espécie — calculados depois do treino, só como diagnóstico — mostram
+a mesma separação que o K-Means encontrou: as pétalas isolam a setosa, e versicolor e
+virginica se sobrepõem na sépala.
 
 Leitura: a setosa tende a sair inteira; o erro se concentra entre versicolor e
 virginica, que ocupam a mesma região do espaço de atributos. Nenhum algoritmo de
@@ -287,6 +293,21 @@ com o mesmo modelo final (k=3, configuração vencedora da seção 4.2):
 | 4 atributos | 4 | 0,5528 | 0,7302 | 0,7582 | 0,8933 | 0,8933 |
 | 2 pétalas | 2 | 0,6605 | 0,8857 | 0,8642 | 0,9600 | 0,9600 |
 | 2 sépalas | 2 | 0,4451 | 0,6007 | 0,6467 | 0,8200 | 0,8200 |
+
+A correlação de cada atributo com o código da espécie, calculada só agora, confirma o
+que a EDA mostrava sem `y`:
+
+| atributo | correlacao_com_especie |
+| --- | ---: |
+| comprimento_sepala | 0,783 |
+| largura_sepala | -0,427 |
+| comprimento_petala | 0,949 |
+| largura_petala | 0,957 |
+
+As pétalas são as únicas acima de 0,9; a largura da sépala tem correlação negativa.
+Isso explica por que as pétalas separam melhor — mas escolher atributos por essa
+correlação seria vazamento. A decisão vem da estrutura observada sem os rótulos; a
+correlação é conferência.
 
 ![Clusters e espécies no espaço da pétala](figuras/petalas.png)
 

@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from . import graficos
+from . import experimentos, graficos
 from .analise import Analise
 from .dados import CLASSES
 
@@ -283,7 +283,12 @@ para escolher o melhor emparelhamento.
 {_figura("clusters_pca", "Clusters encontrados", com_figuras)}
 {_figura("classes_pca", "Classes reais", com_figuras)}
 {_figura("matriz_confusao", "Matriz de confusão cluster × espécie", com_figuras)}
+{_figura("boxplots_por_especie", "Distribuição por espécie", com_figuras)}
 {_figura("centroides", "Centroides em unidades originais", com_figuras)}
+
+Os boxplots por espécie — calculados depois do treino, só como diagnóstico — mostram
+a mesma separação que o K-Means encontrou: as pétalas isolam a setosa, e versicolor e
+virginica se sobrepõem na sépala.
 
 Leitura: a setosa tende a sair inteira; o erro se concentra entre versicolor e
 virginica, que ocupam a mesma região do espaço de atributos. Nenhum algoritmo de
@@ -366,6 +371,9 @@ sendo o da seção 4.2, escolhido sem ver as classes.
     ari_bruta = float(escala.loc["bruta", "ari"])
     ari_padronizada = float(escala.loc["padronizada", "ari"])
     acuracia_petalas = float(conjuntos.loc["2 pétalas", "acuracia_mapeada"])
+    correlacao_alvo = experimentos.correlacao_com_rotulos(
+        analise.dados.matriz, analise.dados.vetor_rotulos
+    )
 
     if ari_petalas > ari_quatro:
         frase_petalas = (
@@ -407,6 +415,16 @@ pétala e conclui que a versão reduzida é melhor. A comparação é reproduzid
 com o mesmo modelo final (k=3, configuração vencedora da seção 4.2):
 
 {_tabela(conjuntos, casas=4)}
+
+A correlação de cada atributo com o código da espécie, calculada só agora, confirma o
+que a EDA mostrava sem `y`:
+
+{_tabela(correlacao_alvo.to_frame(), casas=3)}
+
+As pétalas são as únicas acima de 0,9; a largura da sépala tem correlação negativa.
+Isso explica por que as pétalas separam melhor — mas escolher atributos por essa
+correlação seria vazamento. A decisão vem da estrutura observada sem os rótulos; a
+correlação é conferência.
 
 {_figura("petalas", "Clusters e espécies no espaço da pétala", com_figuras)}
 

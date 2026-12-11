@@ -55,6 +55,19 @@ def test_efeito_escala_estrutura(matriz, dados):
     assert (tabela["silhueta"] <= 1).all()
 
 
+def test_correlacao_com_rotulos(matriz, dados):
+    correlacao = experimentos.correlacao_com_rotulos(matriz, dados.vetor_rotulos)
+    assert list(correlacao.index) == [
+        "comprimento_sepala",
+        "largura_sepala",
+        "comprimento_petala",
+        "largura_petala",
+    ]
+    assert correlacao.loc["comprimento_petala"] > 0.9
+    assert correlacao.loc["largura_petala"] > 0.9
+    assert correlacao.loc["largura_sepala"] < 0
+
+
 def test_constantes_da_resolucao():
     assert experimentos.K_MIN_OFICIAL == 3
     assert experimentos.K_MAX_OFICIAL == 10

@@ -244,6 +244,33 @@ def centroides(analise: Analise, caminho: Path) -> Path:
     return _salvar(fig, caminho)
 
 
+def boxplots_por_especie(analise: Analise, caminho: Path) -> Path:
+    """Boxplots por espécie — diagnóstico posterior, nunca usado no treino."""
+    nomes = analise.dados.nomes_rotulos()
+    matriz = analise.dados.matriz
+    fig, eixos = plt.subplots(1, 4, figsize=(14, 4.6))
+
+    for indice, (eixo, atributo) in enumerate(zip(eixos, ATRIBUTOS, strict=True)):
+        grupos = [matriz[nomes == classe, indice] for classe in CLASSES]
+        caixas = eixo.boxplot(
+            grupos,
+            patch_artist=True,
+            tick_labels=list(CLASSES),
+            medianprops={"color": "#333333", "linewidth": 1.5},
+            flierprops={"marker": "o", "markersize": 4},
+        )
+        for caixa, classe in zip(caixas["boxes"], CLASSES, strict=True):
+            caixa.set_facecolor(CORES_CLASSE[classe])
+            caixa.set_alpha(0.75)
+        eixo.set_title(NOME_CURTO[atributo], fontsize=10)
+        eixo.set_ylabel("cm")
+        eixo.tick_params(axis="x", rotation=25, labelsize=8)
+
+    fig.suptitle("Distribuição por espécie — diagnóstico posterior, não usado no treino")
+    fig.tight_layout()
+    return _salvar(fig, caminho)
+
+
 def petalas(analise: Analise, caminho: Path) -> Path:
     """A leitura que a resolução oficial usa: pétala × pétala."""
     matriz = analise.dados.matriz
@@ -419,6 +446,7 @@ def gerar_todas(analise: Analise, destino: Path | str = "reports/figuras") -> li
         ("clusters_pca", clusters_pca),
         ("classes_pca", classes_pca),
         ("matriz_confusao", matriz_confusao),
+        ("boxplots_por_especie", boxplots_por_especie),
         ("petalas", petalas),
         ("centroides", centroides),
         ("comparacao_modelos", comparacao_modelos),
